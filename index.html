@@ -770,6 +770,60 @@ body.dark .prog-pct{color:var(--text);}
 
 /* ═══════════ קמפיינים ═══════════ */
 .camp-wrap{padding:12px 0 60px;max-width:1440px;margin:0 auto;}
+
+/* ═══════════ מרכז שליטה (war room) ═══════════ */
+.cmd-wrap{padding:12px 0 60px;max-width:1440px;margin:0 auto;}
+.cmd-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+.cmd-kpi{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--royal);
+  border-radius:9px;padding:15px 17px;box-shadow:var(--shadow-sm);}
+.cmd-kpi.hot{border-top-color:var(--red);}
+.cmd-kpi.gold{border-top-color:var(--gold);}
+.cmd-kpi .cnum{font-family:'Rubik','Heebo',sans-serif;font-size:27px;font-weight:800;color:var(--text);line-height:1;}
+.cmd-kpi .clbl{font-size:11.5px;color:var(--light);margin-top:6px;font-weight:500;}
+.cmd-kpi .cdelta{font-size:11.5px;font-weight:600;margin-top:5px;color:var(--light);}
+.cmd-kpi .cdelta b{font-weight:700;}
+.cmd-grid{display:grid;grid-template-columns:minmax(280px,350px) 1fr;gap:16px;align-items:start;}
+.cmd-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm);}
+.cmd-card-h{padding:13px 16px;border-bottom:1px solid var(--border);}
+.cmd-card-t{font-size:14.5px;font-weight:700;color:var(--text);}
+.cmd-card-s{font-size:11.5px;color:var(--light);margin-top:2px;}
+.cmd-map{width:100%;height:auto;display:block;overflow:visible;}
+.cmd-map .cmd-border{fill:#eef3f9;stroke:var(--border-strong);stroke-width:1.1;}
+.cmd-map .cmd-pin{cursor:default;}
+.cmd-map .cmd-core{stroke:#fff;stroke-width:1.3;transition:stroke .15s;}
+.cmd-map .cmd-plabel{font-family:'Heebo';font-size:8px;fill:var(--light);opacity:0;transition:opacity .15s;pointer-events:none;font-weight:600;}
+.cmd-map .cmd-pin:hover .cmd-plabel{opacity:1;}
+.cmd-map .cmd-pin:hover .cmd-core{stroke:var(--navy);stroke-width:1.6;}
+.cmd-legend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--border);}
+.cmd-lg{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--light);font-weight:500;}
+.cmd-lg .csw{width:11px;height:11px;border-radius:3px;flex-shrink:0;}
+.cmd-rank{width:100%;border-collapse:collapse;font-size:13px;}
+.cmd-rank th{padding:8px 10px;background:var(--bg);color:var(--light);font-weight:600;font-size:11px;text-align:right;border-bottom:1px solid var(--border);}
+.cmd-rank td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--mid);vertical-align:middle;}
+.cmd-rank tr:last-child td{border-bottom:none;}
+.cmd-rank tr:hover td{background:rgba(31,78,121,.035);}
+.cmd-rk-n{font-family:'Rubik';font-weight:800;font-size:12.5px;color:var(--muted);width:26px;text-align:center;}
+.cmd-rk-name{font-weight:600;color:var(--text);}
+.cmd-bar{width:100%;height:6px;border-radius:3px;background:#eef1f6;overflow:hidden;min-width:60px;}
+.cmd-bar span{display:block;height:100%;border-radius:3px;}
+.cmd-rk-count{font-family:'Rubik';font-weight:700;font-size:13px;color:var(--text);text-align:left;width:34px;}
+.cmd-badge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap;}
+.cmd-b-ok{background:#e7f5ec;color:var(--green);}
+.cmd-b-warn{background:#fdf3e0;color:#8a6116;}
+.cmd-b-bad{background:#fdeceb;color:var(--red);}
+.cmd-feed{display:flex;flex-direction:column;}
+.cmd-fi{display:flex;align-items:center;gap:11px;padding:11px 16px;border-bottom:1px solid var(--border);font-size:12.5px;}
+.cmd-fi:last-child{border-bottom:0;}
+.cmd-fdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.cmd-ftime{color:var(--muted);font-size:11px;width:78px;flex-shrink:0;font-variant-numeric:tabular-nums;}
+.cmd-ftext{flex:1;color:var(--mid);}
+.cmd-ftext b{color:var(--text);font-weight:700;}
+.cmd-ftag{font-size:10px;font-weight:700;padding:2px 9px;border-radius:999px;flex-shrink:0;}
+.cmd-empty{padding:40px 20px;text-align:center;color:var(--light);font-size:13px;}
+@media(max-width:900px){.cmd-grid{grid-template-columns:1fr;} .cmd-kpis{grid-template-columns:1fr;}}
+body.dark .cmd-map .cmd-border{fill:#16222f;stroke:#31435c;}
+body.dark .cmd-map .cmd-core{stroke:#0d1520;}
+body.dark .cmd-bar{background:#243247;}
 .camp-head{display:flex;align-items:center;justify-content:space-between;
   gap:12px;margin-bottom:14px;flex-wrap:wrap;}
 .camp-title{font-family:'Rubik','Heebo',sans-serif;font-size:17px;font-weight:700;color:var(--text);}
@@ -1798,6 +1852,7 @@ canvas{display:block;width:100%!important;}
 
   <div class="sys-tabs">
     <button class="sys-tab active" id="systab-overview" onclick="setSysTab('overview')">סקירה</button>
+    <button class="sys-tab" id="systab-command"  onclick="setSysTab('command')">מרכז שליטה</button>
     <button class="sys-tab" id="systab-users"    onclick="setSysTab('users')">משתמשים</button>
     <button class="sys-tab" id="systab-telegram" onclick="setSysTab('telegram')">טלגרם</button>
     <button class="sys-tab" id="systab-cities"   onclick="setSysTab('cities')">ערים ושלוחות</button>
@@ -1808,6 +1863,7 @@ canvas{display:block;width:100%!important;}
 
   <div class="sys-body">
     <div class="sys-pane show" id="syspane-overview"></div>
+    <div class="sys-pane" id="syspane-command"></div>
     <div class="sys-pane"      id="syspane-users"></div>
     <div class="sys-pane"      id="syspane-telegram"></div>
     <div class="sys-pane"      id="syspane-cities"></div>
@@ -1855,6 +1911,7 @@ canvas{display:block;width:100%!important;}
   <div class="tab active" id="tab-all"      onclick="setTab('all')">כל הלידים</div>
   <div class="tab"        id="tab-branch"   onclick="setTab('branch')"   style="display:none">לפי שלוחה</div>
   <div class="tab"        id="tab-district" onclick="setTab('district')" style="display:none">לפי מחוז</div>
+  <div class="tab"        id="tab-command"  onclick="setTab('command')" style="display:none">מרכז שליטה</div>
   <div class="tab"        id="tab-stats"    onclick="setTab('stats')" >סטטיסטיקות</div>
   <div class="tab"        id="tab-camp"     onclick="setTab('camp')" style="display:none">קמפיינים</div>
 </div>
@@ -1942,6 +1999,7 @@ canvas{display:block;width:100%!important;}
 </div>
 <div id="cardsWrap" class="cards-wrap" style="display:none"></div>
 <div id="groupedWrap" style="display:none"></div>
+<div id="commandWrap" class="command-wrap" style="display:none"></div>
 <div id="statsWrap" class="stats-wrap" style="display:none"></div>
 <div id="campWrap" class="camp-wrap" style="display:none"></div>
 <div id="emptyWrap" class="empty" style="display:none">לא נמצאו תוצאות</div>
@@ -2425,6 +2483,7 @@ function doLogin() {
         document.getElementById('addBtn').style.display = '';
       document.getElementById('tab-stats').style.display = (currentUser.role === 'soldier') ? 'none' : '';
       document.getElementById('tab-camp').style.display  = (currentUser.role === 'admin' || currentUser.role === 'district') ? '' : 'none';
+      document.getElementById('tab-command').style.display = (currentUser.role === 'admin') ? '' : 'none';
       applyAtudaRoleUI();
       if (u === 'yohai') document.getElementById('tab-admin').style.display = '';
 
@@ -2584,6 +2643,7 @@ function doLogout() {
   document.getElementById('tab-district').style.display = 'none';
   document.getElementById('tab-stats').style.display   = '';    // תמיד מוצג כברירת מחדל
   document.getElementById('tab-camp').style.display    = 'none';
+  var _tc=document.getElementById('tab-command'); if(_tc) _tc.style.display='none';
   document.getElementById('tab-admin') && (document.getElementById('tab-admin').style.display = 'none');
   document.getElementById('addBtn').style.display = 'none';
 
@@ -2651,6 +2711,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (user.role === 'branch' || user.role === 'admin' || user.role === 'soldier') document.getElementById('addBtn').style.display = '';
     document.getElementById('tab-stats').style.display = (user.role === 'soldier') ? 'none' : '';
     document.getElementById('tab-camp').style.display  = (user.role === 'admin' || user.role === 'district') ? '' : 'none';
+    document.getElementById('tab-command').style.display = (user.role === 'admin') ? '' : 'none';
     applyAtudaRoleUI();
     if (user.username === 'yohai') document.getElementById('tab-admin').style.display = '';
 
@@ -2751,6 +2812,7 @@ function applyAtudaRoleUI() {
   document.getElementById('tab-district').style.display = currentUser.role === 'atuda_admin' ? '' : 'none';
   document.getElementById('tab-stats').style.display   = '';
   document.getElementById('tab-camp').style.display    = 'none';
+  var _tc=document.getElementById('tab-command'); if(_tc) _tc.style.display='none';
 
   // מסנן הכיתות מיותר — כל הנתונים ממילא עתודה בלבד
   var gf = document.getElementById('gradeFilter');
@@ -2938,7 +3000,7 @@ function applyFilters() {
 function setTab(t) {
   clearBulk();
   currentTab = t;
-  ['all','branch','district','stats','camp'].forEach(function(x){ var el=document.getElementById('tab-'+x); if(el) el.classList.toggle('active',x===t); });
+  ['all','branch','district','command','stats','camp'].forEach(function(x){ var el=document.getElementById('tab-'+x); if(el) el.classList.toggle('active',x===t); });
   render();
 }
 function setView(v) {
@@ -3053,8 +3115,9 @@ function statusBadge(s) {
 
 // ── RENDER ──
 function render() {
-  var showTable=false, showCards=false, showGroup=false, showStats=false, showCamp=false;
-  if (currentTab==='camp')                               { showCamp=true;  renderCampaigns(); }
+  var showTable=false, showCards=false, showGroup=false, showStats=false, showCamp=false, showCommand=false;
+  if (currentTab==='command')                            { showCommand=true; renderCommand(); }
+  else if (currentTab==='camp')                          { showCamp=true;  renderCampaigns(); }
   else if (currentTab==='stats')                         { showStats=true; renderStats(); }
   else if (currentTab==='branch'||currentTab==='district'){ showGroup=true; renderGrouped(); }
   else if (currentView==='table')                        { showTable=true; renderTable(); }
@@ -3063,9 +3126,10 @@ function render() {
   document.getElementById('tableWrap').style.display   = showTable && filtered.length ? '' : 'none';
   document.getElementById('cardsWrap').style.display   = showCards && filtered.length ? '' : 'none';
   document.getElementById('groupedWrap').style.display = showGroup ? '' : 'none';
+  document.getElementById('commandWrap').style.display = showCommand ? '' : 'none';
   document.getElementById('statsWrap').style.display   = showStats ? '' : 'none';
   document.getElementById('campWrap').style.display    = showCamp ? '' : 'none';
-  document.getElementById('emptyWrap').style.display   = !showStats && !showGroup && !showCamp && !filtered.length ? '' : 'none';
+  document.getElementById('emptyWrap').style.display   = !showStats && !showGroup && !showCamp && !showCommand && !filtered.length ? '' : 'none';
 }
 
 // ══════════════════════════════════════════════
@@ -4837,7 +4901,7 @@ function hideSysadmin() {
 
 function setSysTab(t) {
   _sysTab = t;
-  ['overview','users','telegram','cities','tickets','links'].forEach(function(x){
+  ['overview','command','users','telegram','cities','tickets','links'].forEach(function(x){
     var tab  = document.getElementById('systab-' + x);
     var pane = document.getElementById('syspane-' + x);
     if (tab)  tab.classList.toggle('active', x === t);
@@ -4875,11 +4939,51 @@ function loadSysData(silent) {
 function renderSysPane() {
   if (!_sysData) return;
   if (_sysTab === 'overview') renderSysOverview();
+  if (_sysTab === 'command')  renderSysCommand();
   if (_sysTab === 'users')    renderSysUsers();
   if (_sysTab === 'telegram') renderSysTelegram();
   if (_sysTab === 'cities')   renderSysCities();
   if (_sysTab === 'tickets')  renderSysTickets();
   if (_sysTab === 'links')    renderSysLinks();
+}
+
+// ── מרכז שליטה בממשק מנהל המערכת ──
+// מנהל המערכת אינו טוען לידים בברירת מחדל, לכן מושכים אותם על פי דרישה
+// (sysadmin מקבל את כל הלידים ללא סינון) ומרנדרים לתוך פאנל ייעודי.
+var _sysCmdLoaded = false;
+function renderSysCommand() {
+  var pane = document.getElementById('syspane-command');
+  // נשתמש ב-commandWrap הראשי כמיכל הרינדור המשותף
+  pane.innerHTML = '<div id="sysCommandHost" class="cmd-wrap" style="padding-top:4px"></div>';
+
+  function draw(){
+    // renderCommand כותב ל-commandWrap; נשקף את התוכן לתוך פאנל ה-sysadmin
+    var host = document.getElementById('sysCommandHost');
+    var main = document.getElementById('commandWrap');
+    if (!host || !main) return;
+    renderCommand();
+    host.innerHTML = main.innerHTML;
+  }
+
+  if (allData && allData.length) { draw(); return; }
+
+  document.getElementById('sysCommandHost').innerHTML =
+    '<div class="loading-wrap"><div class="spinner"></div><div>טוען נתוני לידים...</div></div>';
+
+  var sinceStr = SINCE_DATE.toISOString().split('T')[0];
+  fetch(APPS_SCRIPT_URL + '?since=' + sinceStr)
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (d.error === 'unauthorized') { handleAuthExpired(); return; }
+      if (!d.success) throw new Error(d.error || 'שגיאה');
+      allData = (d.rows || []).map(function(r){ r.uuid = r.uuid || r.originalPhone || r.phone; return r; });
+      _sysCmdLoaded = true;
+      if (_sysTab === 'command') draw();
+    })
+    .catch(function(e){
+      var host = document.getElementById('sysCommandHost');
+      if (host) host.innerHTML = '<div class="empty">שגיאה בטעינת הנתונים: ' + e.message + '</div>';
+    });
 }
 
 // ── סקירה ──
@@ -5606,6 +5710,7 @@ function enterSystem(user, u) {
     document.getElementById('addBtn').style.display = '';
   document.getElementById('tab-stats').style.display = (currentUser.role === 'soldier') ? 'none' : '';
   document.getElementById('tab-camp').style.display  = (currentUser.role === 'admin' || currentUser.role === 'district') ? '' : 'none';
+  document.getElementById('tab-command').style.display = (currentUser.role === 'admin') ? '' : 'none';
   applyAtudaRoleUI();
 
   var addBranch = document.getElementById('add_branch');
@@ -5634,6 +5739,175 @@ var CAMP_COLORS = {
   'גוגל':'#4285f4','וואטסאפ':'#25d366','קמפיין 1':'#f0b429','קמפיין 2':'#8b5cf6','ישיר':'#667085'
 };
 var _visitsCache = null;
+
+// ══════════════════════════════════════════════
+// ═══ מרכז שליטה (war room) ═══
+// ══════════════════════════════════════════════
+// מפת חום ארצית + דירוג שלוחות + זרם חי — הכל מחושב מהנתונים האמיתיים (allData).
+// גלוי למפקד גף (admin) ולמנהל המערכת (sysadmin).
+
+// מיקומי שלוחות — אותם קואורדינטות והשלכה כמו דף הנחיתה
+var CMD_PROJ = { LON0:34.18, LON1:35.95, LAT0:29.45, LAT1:33.40, W:360, H:800 };
+function _cmdPX(lon){ return (lon-CMD_PROJ.LON0)/(CMD_PROJ.LON1-CMD_PROJ.LON0)*CMD_PROJ.W; }
+function _cmdPY(lat){ return (CMD_PROJ.LAT1-lat)/(CMD_PROJ.LAT1-CMD_PROJ.LAT0)*CMD_PROJ.H; }
+
+var CMD_BORDER=[[33.09,35.103],[32.92,35.066],[32.83,35.000],[32.825,34.955],[32.70,34.935],[32.55,34.905],[32.37,34.860],[32.18,34.800],[32.05,34.740],[31.93,34.690],[31.80,34.630],[31.665,34.555],[31.595,34.490],[31.52,34.555],[31.32,34.395],[31.215,34.265],[30.85,34.420],[30.40,34.555],[29.99,34.705],[29.49,34.905],[29.545,34.975],[30.00,35.060],[30.42,35.180],[30.90,35.310],[31.15,35.395],[31.46,35.420],[31.762,35.505],[32.00,35.530],[32.40,35.555],[32.685,35.570],[32.705,35.640],[32.79,35.760],[33.00,35.840],[33.25,35.800],[33.28,35.620],[33.095,35.310],[33.09,35.103]];
+
+// מיקום גיאוגרפי לכל שלוחה (כולל כינויים כפי שמופיעים בגיליון)
+var CMD_BRANCH_GEO = {
+  'נהריה':[33.006,35.094], 'מעלות תרשיחא':[33.016,35.270], 'חצור הגלילית':[32.981,35.543],
+  'ביסהת':[32.794,35.040], 'ביסהת (חיפה)':[32.794,35.040], 'חיפה':[32.794,35.040],
+  'חדרה':[32.434,34.920], 'כפר סבא':[32.175,34.907], 'ראש העין':[32.095,34.957],
+  'פתח תקווה':[32.087,34.887], 'הולץ':[32.050,34.790], 'בת ים':[32.013,34.745],
+  'ראשון לציון':[31.960,34.800], 'בית שמש':[31.747,34.988], 'גבעת רם':[31.776,35.198],
+  'מעלה אדומים':[31.777,35.298], 'אשדוד':[31.790,34.650], 'אשקלון':[31.665,34.566],
+  'קריית גת':[31.610,34.764], 'ביסט בש':[31.252,34.791], 'דימונה':[31.070,35.030], 'אילת':[29.557,34.952]
+};
+
+function _cmdHeat(count, waitH){
+  if (waitH >= 48) return '#b42318';   // פיגור בטיפול
+  if (count >= 12) return '#b68a2c';   // נפח גבוה
+  return '#5b9bd5';                     // רגיל
+}
+
+function renderCommand() {
+  var wrap = document.getElementById('commandWrap');
+  var now = new Date();
+
+  // ── חישוב מדדים מהנתונים האמיתיים ──
+  var startMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+  var startWeek  = new Date(now); startWeek.setDate(now.getDate()-7);
+  var startDay   = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var twoHrsAgo  = new Date(now.getTime() - 2*60*60*1000);
+
+  var monthCount=0, todayCount=0, last2h=0, waiting48=0;
+  var byBranchWeek = {};   // נפח שבועי לכל שלוחה
+  var maxWaitBranch = {};  // זמן ההמתנה הארוך ביותר (שעות) לליד לא-מטופל בשלוחה
+  var branchesInPigur = {};
+
+  allData.forEach(function(r){
+    var ts = parseDate(r.timestamp);
+    if (ts){
+      if (ts >= startMonth) monthCount++;
+      if (ts >= startDay)   todayCount++;
+      if (ts >= twoHrsAgo)  last2h++;
+      if (ts >= startWeek && r.branch){
+        byBranchWeek[r.branch] = (byBranchWeek[r.branch]||0)+1;
+      }
+    }
+    // ליד "ממתין" = סטטוס חדש/לא טופל
+    var st = (r.status||'חדש');
+    var untreated = (st === 'חדש' || st === '');
+    if (untreated && ts){
+      var waitH = (now - ts)/(1000*60*60);
+      if (waitH >= 48){ waiting48++; if(r.branch) branchesInPigur[r.branch]=true; }
+      if (r.branch && waitH > (maxWaitBranch[r.branch]||0)) maxWaitBranch[r.branch] = waitH;
+    }
+  });
+
+  var pigurCount = Object.keys(branchesInPigur).length;
+
+  // ── בניית רשימת שלוחות עם נתונים ומיקום ──
+  var branchList = [];
+  Object.keys(CMD_BRANCH_GEO).forEach(function(name){
+    // אחד הכינויים כבר מכוסה; מדלגים על כפילויות מיקום
+    if (branchList.some(function(b){ return b.geo[0]===CMD_BRANCH_GEO[name][0] && b.geo[1]===CMD_BRANCH_GEO[name][1] && b.count===(byBranchWeek[name]||0); }) && (byBranchWeek[name]||0)===0) return;
+    var count = byBranchWeek[name]||0;
+    var waitH = Math.round(maxWaitBranch[name]||0);
+    branchList.push({ name:name, geo:CMD_BRANCH_GEO[name], count:count, wait:waitH });
+  });
+  // איחוד כינויים לאותה שלוחה (למשל ביסהת/חיפה) — משאירים ערך אחד לכל מיקום
+  var seen = {}; branchList = branchList.filter(function(b){
+    var key=b.geo.join(','); if(seen[key]) return false; seen[key]=true; return true;
+  });
+
+  var maxC = Math.max(1, Math.max.apply(null, branchList.map(function(b){return b.count;})));
+
+  // ── SVG מפה ──
+  var svgParts = [];
+  var bd = 'M'+CMD_BORDER.map(function(p){ return _cmdPX(p[1]).toFixed(1)+','+_cmdPY(p[0]).toFixed(1); }).join(' L')+' Z';
+  svgParts.push('<path class="cmd-border" d="'+bd+'"/>');
+  branchList.forEach(function(b){
+    if (!b.count && !b.wait) return; // אל תצייר שלוחות ללא פעילות כלל
+    var x=_cmdPX(b.geo[1]), y=_cmdPY(b.geo[0]);
+    var r=5.5+(b.count/maxC)*11;
+    var col=_cmdHeat(b.count, b.wait);
+    svgParts.push(
+      '<g class="cmd-pin">'+
+        '<circle class="cmd-core" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+col+'" opacity="0.92"/>'+
+        '<text class="cmd-plabel" x="'+x.toFixed(1)+'" y="'+(y-r-4).toFixed(1)+'" text-anchor="middle">'+esc(b.name)+' · '+b.count+'</text>'+
+      '</g>');
+  });
+
+  // ── דירוג שלוחות ──
+  var ranked = branchList.slice().filter(function(b){return b.count>0||b.wait>0;})
+                 .sort(function(a,b){ return b.count-a.count; }).slice(0,8);
+  var maxR = ranked.length ? Math.max(1, ranked[0].count) : 1;
+  var rankRows = ranked.map(function(b,i){
+    var col=_cmdHeat(b.count,b.wait);
+    var badge = b.wait>=48 ? '<span class="cmd-badge cmd-b-bad">פיגור '+b.wait+'ש\'</span>'
+              : b.wait>=24 ? '<span class="cmd-badge cmd-b-warn">'+b.wait+'ש\' המתנה</span>'
+              : '<span class="cmd-badge cmd-b-ok">תקין</span>';
+    return '<tr>'+
+      '<td class="cmd-rk-n">'+(i+1)+'</td>'+
+      '<td class="cmd-rk-name">'+esc(b.name)+'</td>'+
+      '<td><div class="cmd-bar"><span style="width:'+(b.count/maxR*100)+'%;background:'+col+'"></span></div></td>'+
+      '<td class="cmd-rk-count">'+b.count+'</td>'+
+      '<td>'+badge+'</td>'+
+    '</tr>';
+  }).join('');
+  if (!rankRows) rankRows = '<tr><td colspan="5" class="cmd-empty">אין נתוני לידים לשבוע האחרון</td></tr>';
+
+  // ── זרם חי — 6 הלידים האחרונים ──
+  var SRC_COLORS = { 'אינסטגרם':'#b68a2c','טיקטוק':'#1f4e79','וואטסאפ':'#067647','גוגל':'#2563eb','פייסבוק':'#1f4e79','יוטיוב':'#b42318' };
+  var recent = allData.slice().filter(function(r){ return parseDate(r.timestamp); })
+                 .sort(function(a,b){ return parseDate(b.timestamp)-parseDate(a.timestamp); }).slice(0,6);
+  var feedRows = recent.map(function(r){
+    var src = r.source||'ישיר';
+    var col = SRC_COLORS[src] || '#667085';
+    var ts  = parseDate(r.timestamp);
+    var tstr = ts ? ts.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' '+ts.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}) : '';
+    return '<div class="cmd-fi">'+
+      '<span class="cmd-fdot" style="background:'+col+'"></span>'+
+      '<span class="cmd-ftime">'+tstr+'</span>'+
+      '<span class="cmd-ftext">ליד חדש · <b>'+esc(r.branch||r.city||'-')+'</b></span>'+
+      '<span class="cmd-ftag" style="background:'+col+'18;color:'+col+'">'+esc(src)+'</span>'+
+    '</div>';
+  }).join('');
+  if (!feedRows) feedRows = '<div class="cmd-empty">אין לידים להצגה</div>';
+
+  // ── הרכבה ──
+  wrap.innerHTML =
+    '<div class="cmd-kpis">'+
+      '<div class="cmd-kpi gold"><div class="cnum">'+monthCount+'</div><div class="clbl">לידים החודש</div><div class="cdelta">מתחילת החודש הנוכחי</div></div>'+
+      '<div class="cmd-kpi"><div class="cnum">'+todayCount+'</div><div class="clbl">נכנסו היום</div><div class="cdelta"><b>'+last2h+'</b> בשעתיים האחרונות</div></div>'+
+      '<div class="cmd-kpi'+(waiting48?' hot':'')+'"><div class="cnum">'+waiting48+'</div><div class="clbl">ממתינים לטיפול מעל 48 שעות</div><div class="cdelta">'+(pigurCount?'<b>'+pigurCount+'</b> שלוחות בפיגור':'אין פיגור בטיפול')+'</div></div>'+
+    '</div>'+
+    '<div class="cmd-grid">'+
+      '<div class="cmd-card">'+
+        '<div class="cmd-card-h"><div class="cmd-card-t">מפת חום ארצית</div>'+
+        '<div class="cmd-card-s">גודל הנקודה — נפח לידים השבוע · צבע — מצב הטיפול</div></div>'+
+        '<div style="padding:14px 10px 4px"><svg class="cmd-map" viewBox="-24 -24 408 848" aria-label="מפת חום של השלוחות">'+svgParts.join('')+'</svg></div>'+
+        '<div class="cmd-legend">'+
+          '<div class="cmd-lg"><span class="csw" style="background:#5b9bd5"></span> פעילות רגילה</div>'+
+          '<div class="cmd-lg"><span class="csw" style="background:#b68a2c"></span> נפח גבוה</div>'+
+          '<div class="cmd-lg"><span class="csw" style="background:#b42318"></span> פיגור בטיפול</div>'+
+        '</div>'+
+      '</div>'+
+      '<div style="display:flex;flex-direction:column;gap:16px">'+
+        '<div class="cmd-card">'+
+          '<div class="cmd-card-h"><div class="cmd-card-t">דירוג שלוחות · השבוע</div>'+
+          '<div class="cmd-card-s">נפח לידים ומצב זמן ההמתנה לטיפול</div></div>'+
+          '<table class="cmd-rank"><thead><tr><th style="width:26px"></th><th>שלוחה</th><th>נפח</th><th style="width:44px">לידים</th><th style="width:96px">מצב טיפול</th></tr></thead><tbody>'+rankRows+'</tbody></table>'+
+        '</div>'+
+        '<div class="cmd-card">'+
+          '<div class="cmd-card-h"><div class="cmd-card-t">זרם חי</div>'+
+          '<div class="cmd-card-s">לידים אחרונים שנכנסו, ומקור הגיוס</div></div>'+
+          '<div class="cmd-feed">'+feedRows+'</div>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+}
 
 function renderCampaigns() {
   var wrap = document.getElementById('campWrap');
